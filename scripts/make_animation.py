@@ -32,8 +32,8 @@ def main():
     p.add_argument("--nu", type=float, default=0.0)
     p.add_argument("--T", type=float, default=1.0)
     p.add_argument("--n-quad", type=int, default=10)
-    p.add_argument("--stride", type=int, default=4)
-    p.add_argument("--fps", type=int, default=30)
+    p.add_argument("--stride", type=int, default=8, help="frame stride (higher = fewer frames)")
+    p.add_argument("--fps", type=int, default=10, help="playback speed; lower = slower animation")
     p.add_argument("--out", default="results/burgers_reglp.gif")
     args = p.parse_args()
 
@@ -56,9 +56,9 @@ def main():
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     animate_comparison(
-        x_fom, tg_fom, {"FOM": U_fom, "Reg-LP": U_rom},
+        x_fom, tg_fom, {"FOM": U_fom, f"Reg-LP (K={args.K})": U_rom},
         out_path=args.out, stride=args.stride, fps=args.fps,
-        ylabel="u(x,t)",
+        ylabel="u(x, t)", title_prefix="Inviscid Burgers  —  ", figsize=(6.2, 4.4),
     )
     print(f"Saved animation to {args.out}")
 

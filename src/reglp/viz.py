@@ -50,7 +50,8 @@ def animate_comparison(
     series: dict,
     out_path=None,
     ylabel="u(x,t)",
-    figsize=(7, 4.5),
+    title_prefix="",
+    figsize=(7, 5),
     fps=30,
     stride=1,
     styles=None,
@@ -61,9 +62,9 @@ def animate_comparison(
     x, tg = np.asarray(x), np.asarray(tg)
     names = list(series.keys())
     default_styles = [
-        {"color": "r", "lw": 2.0, "ls": "-"},
-        {"color": "k", "lw": 2.0, "ls": "--"},
-        {"color": "b", "lw": 1.5, "ls": ":"},
+        {"color": "#d62728", "lw": 2.8, "ls": "-", "alpha": 0.9, "zorder": 2},
+        {"color": "#111111", "lw": 2.0, "ls": "--", "dashes": (5, 2), "zorder": 3},
+        {"color": "#1f77b4", "lw": 1.8, "ls": ":", "zorder": 4},
     ]
     styles = styles or {n: default_styles[i % len(default_styles)] for i, n in enumerate(names)}
 
@@ -71,24 +72,33 @@ def animate_comparison(
     frames = range(0, next(iter(series.values())).shape[1], stride)
 
     fig, ax = plt.subplots(figsize=figsize)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("#fafafa")
+
     lines = {}
     for name in names:
         (line,) = ax.plot(x, series[name][:, 0], label=name, **styles[name])
         lines[name] = line
 
     ax.set_xlim(x.min(), x.max())
-    pad = 0.05 * (all_vals.max() - all_vals.min() + 1e-12)
+    pad = 0.06 * (all_vals.max() - all_vals.min() + 1e-12)
     ax.set_ylim(all_vals.min() - pad, all_vals.max() + pad)
     ax.set_xlabel("x")
     ax.set_ylabel(ylabel)
-    ax.grid(alpha=0.3)
-    ax.legend(loc="upper right")
-    txt = ax.set_title("")
+    ax.grid(alpha=0.25, lw=0.6)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.9)
+    # Fixed title area (above the axes box) so the time label is never clipped,
+    # regardless of how matplotlib re-renders individual animation frames.
+    txt = fig.suptitle("", y=0.97, fontsize=12)
+
+    # Reserve a fixed margin (rather than tight_layout, which is computed once
+    # on the initial empty title and can then clip later, longer title text).
+    fig.subplots_adjust(top=0.88, bottom=0.13, left=0.12, right=0.96)
 
     def update(i):
         for name in names:
             lines[name].set_ydata(series[name][:, i])
-        txt.set_text(f"t = {tg[i]:.3f}")
+        txt.set_text(f"{title_prefix}t = {tg[i]:.2f}")
         return list(lines.values()) + [txt]
 
     anim = FuncAnimation(fig, update, frames=frames, blit=False)

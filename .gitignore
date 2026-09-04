@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 data/
-checkpoints/
-*.pth
+checkpoints/*
+!checkpoints/r12_w40_d5_tanh_dict.pth
 .venv/
 .DS_Store

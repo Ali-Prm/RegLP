@@ -8,7 +8,7 @@ reduced-order modeling of advection-dominated PDEs, applied to the inviscid Burg
 > [preprint (SSRN)](https://ssrn.com/abstract=6758469)
 
 <p align="center">
-  <img src="results/burgers_reglp_k12.gif" width="460" alt="FOM vs Reg-LP online solution" />
+  <img src="results/burgers_reglp_k12.gif" width="480" alt="FOM vs Reg-LP online solution" />
 </p>
 <p align="center"><em>FOM (red) vs. the online Reg-LP reduced-order solution (black dashed,
 K=12 learned basis) for an unseen test parameter μ=(0.42, 0.98) — the checkpoint in
@@ -16,10 +16,11 @@ K=12 learned basis) for an unseen test parameter μ=(0.42, 0.98) — the checkpo
 tracked with no visible oscillations, at ~1.8&times;10⁻³ average relative L² error.</em></p>
 
 <p align="center">
-  <img src="results/burgers_fom_demo.gif" width="420" alt="Inviscid Burgers full-order model" />
+  <img src="results/loss_curves.png" width="640" alt="Training loss curves" />
 </p>
-<p align="center"><em>The underlying full-order (Godunov finite-volume) model on its own, for
-a different parameter — this is the reference solution the ROM is trained to reproduce.</em></p>
+<p align="center"><em>Training history for that checkpoint: the projection loss L_proj (left)
+and the orthonormality regularizer L_orth (right), Eq. (18) in the paper, over 1500 epochs with
+the piecewise λ_orth schedule.</em></p>
 
 ## What this is
 
