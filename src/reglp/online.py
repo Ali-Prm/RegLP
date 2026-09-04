@@ -31,7 +31,7 @@ def online_rom_reglp(
     M: int,
     n_quad: int = 3,
 ):
-    """Reg-LP online solver with weighted-QR re-orthonormalization at every step.
+    """Reg-LP online solver.
 
     Returns:
         U_rom: [M, Nt] reconstructed solution.
@@ -44,7 +44,7 @@ def online_rom_reglp(
 
     def get_ortho_basis(t_val):
         Psi_raw = get_basis_matrix(model, x, t_val, param_vector, n_quad)
-        return compute_weighted_qr(Psi_raw, weights)
+        return Psi_raw
 
     t = 0.0
     u0 = u0_fun(x).astype(float)
