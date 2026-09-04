@@ -8,11 +8,18 @@ reduced-order modeling of advection-dominated PDEs, applied to the inviscid Burg
 > [preprint (SSRN)](https://ssrn.com/abstract=6758469)
 
 <p align="center">
-  <img src="results/burgers_fom_demo.gif" width="480" alt="Inviscid Burgers full-order model" />
+  <img src="results/burgers_reglp_k12.gif" width="460" alt="FOM vs Reg-LP online solution" />
 </p>
-<p align="center"><em>Full-order (Godunov finite-volume) solution of the parametrized inviscid
-Burgers benchmark used throughout this repo — a moving shock and a rarefaction fan emerge from
-a piecewise-constant initial condition.</em></p>
+<p align="center"><em>FOM (red) vs. the online Reg-LP reduced-order solution (black dashed,
+K=12 learned basis) for an unseen test parameter μ=(0.42, 0.98) — the checkpoint in
+<code>checkpoints/r12_w40_d5_tanh_dict.pth</code>. The moving shock and rarefaction fan are
+tracked with no visible oscillations, at ~1.8&times;10⁻³ average relative L² error.</em></p>
+
+<p align="center">
+  <img src="results/burgers_fom_demo.gif" width="420" alt="Inviscid Burgers full-order model" />
+</p>
+<p align="center"><em>The underlying full-order (Godunov finite-volume) model on its own, for
+a different parameter — this is the reference solution the ROM is trained to reproduce.</em></p>
 
 ## What this is
 
@@ -61,6 +68,16 @@ scripts/
 
 notebooks/    Cleaned demo notebook (data → train → online ROM → figures)
 results/      Saved figures / animations (README assets)
+checkpoints/  Pretrained weights (K=12, depth=5, width=40, tanh) used for the animation above
+```
+
+A pretrained checkpoint is included at `checkpoints/r12_w40_d5_tanh_dict.pth` (state dict only,
+33 KB) so you can reproduce the animation above without retraining:
+
+```bash
+python scripts/make_animation.py --ckpt checkpoints/r12_w40_d5_tanh_dict.pth \
+    --K 12 --depth 5 --width 40 --mu1 0.42 --mu2 0.98 \
+    --stride 8 --fps 10 --out results/burgers_reglp_k12.gif
 ```
 
 The original research code (three notebooks plus one long `burgers_utils.py`) is refactored here
