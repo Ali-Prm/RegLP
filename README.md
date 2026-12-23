@@ -38,8 +38,7 @@ loss with two terms:
   `Ψᵀ M Ψ` from the identity, which keeps the learned basis full-rank and well-conditioned
   *without* a post-hoc QR step.
 
-At each online (forward-Euler) step, the basis is re-evaluated at the new time, weighted-QR
-orthonormalized, and the FOM update is Galerkin-projected onto it. Because the projection is
+At each online (forward-Euler) step, the basis is re-evaluated at the new time, and the FOM update is Galerkin-projected onto it. Because the projection is
 provably non-expansive when `L_orth` is small, the online stage inherits stability properties
 (entropy stability, near-TVD behavior) from the full-order Godunov scheme — see the paper for the
 error and stability analysis. On the Burgers benchmark, Reg-LP achieves near-oscillation-free
@@ -56,7 +55,7 @@ src/reglp/
   model.py      ROMBasisNet: the Ψ_θ(x, t, μ) basis network (quadrature-integrated cell averages)
   losses.py     L_proj (weighted least squares) and L_orth (Gram-matrix regularizer)
   train.py      Training loop + adaptive λ_orth schedule
-  basis.py      Basis evaluation on a grid + weighted QR orthonormalization
+  basis.py      Basis evaluation on a grid 
   online.py     Online ROM stage: Reg-LP (moving basis) and POD-Galerkin (fixed basis) baseline
   metrics.py    Relative L2 error, projection-only error, rank/conditioning, TVD, entropy
   viz.py        Static plots + GIF animations (FOM vs ROM)
@@ -84,8 +83,7 @@ python scripts/make_animation.py --ckpt checkpoints/r12_w40_d5_tanh_dict.pth \
 The original research code (three notebooks plus one long `burgers_utils.py`) is refactored here
 into the pipeline stages above. A handful of exploratory solver variants from the original
 notebooks (LSPG-style residual minimization, an autodiff "project-then-discretize" scheme with an
-explicit `dΨ/dt` term) are **not** ported — `online.py` keeps the single online formulation
-(Eq. 21 in the paper, weighted-QR re-orthonormalization at each step) that produced every figure
+explicit `dΨ/dt` term) are **not** ported — `online.py` keeps the single online formulation that produced every figure
 and table in the paper.
 
 ## Problem setup
