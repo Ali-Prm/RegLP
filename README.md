@@ -153,11 +153,12 @@ plots, and the LWR traffic-flow extension (Appendix C).
 ## Citation
 
 ```bibtex
-@techreport{reglp2026,
-  title  = {Regularization Matters for the Stability of Learning-Based Projection Methods
-            in Reduced-Order Models for Advection-Dominated Problems},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://ssrn.com/abstract=6758469}
+@article{pirmohammadi2026regularization,
+  title={Regularization matters for the stability of learning-based projection methods in reduced-order models for advection-dominated problems},
+  author={Pirmohammadi, Ali and Vignon, Daniel},
+  journal={Journal of Computational Physics},
+  pages={115496},
+  year={2026},
+  publisher={Elsevier}
 }
 ```
