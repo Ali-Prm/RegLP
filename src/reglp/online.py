@@ -2,8 +2,7 @@
 Galerkin projection onto the (time-varying) trial subspace, Eq. (21).
 
 `online_rom_reglp` is the method used to produce every Reg-LP figure/table in
-the paper: at each step the network basis is re-evaluated and weighted-QR
-orthonormalized, then the FOM explicit-advection / implicit-diffusion update
+the paper: at each step the network basis is re-evaluated, then the FOM explicit-advection / implicit-diffusion update
 is projected onto it.
 
 `online_rom_pod_g` is the classical (fixed, global) POD-Galerkin baseline used
